@@ -611,7 +611,7 @@ fn struct_8b_class(ctx: Ctx, struct_type: *struc Structure) none {
             struct_8b: struc Struct8Bytes = $(3, $(CLS_memory, CLS_memory))
             size -= 24l
             loop while size > 0l {
-                struct_8b.size += 1
+                struct_8b.size++
                 size -= 8l
             }
             map_add(ctx[].struct_8b_map, struct_type[].tag_name, struct_8b)
