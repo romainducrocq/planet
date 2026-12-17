@@ -13,9 +13,49 @@ Port of the Kilo text editor to `planet`: https://github.com/romainducrocq/plane
 
 `planet` is a procedural C-like programming language based on my C compiler [wheelcc](https://github.com/romainducrocq/wheelcc), written in C from scratch for GNU/Linux, MacOS and FreeBSD. This language is built as an alternative frontend for a large subset of C with a new and modern syntax, as well as slightly improved semantics. It also integrates with the m4 preprocessor, has native bindings to libc and compiles programs directly to x86-64 assembly for the System-V ABI. Overall, it is a fun and small language to experiment with PL design and write simple things from the ground up. See the `wheelcc` submodule for more information on the compiler implementation.  
 
+```py
+use "stdio"
+
+fn factorial(n: *u64) none {
+    if not n[] { n[] = 1 }
+    loop i: u64 = n[] while --i > 0 { n[] *= i }
+}
+
+fn parse(program: string) u64 {
+    loop accumulator: u64 = 0 {
+        match program++[] { # next token
+            -> '+' { accumulator += 1 }
+            break
+            -> '-' { accumulator -= 1 }
+            break
+            -> '*' { accumulator *= 2 }
+            break
+            -> '/' { accumulator /= 2 }
+            break
+            -> '!' { factorial(@accumulator) }
+            break
+            -> ';';
+            -> nil { return accumulator }
+            -> ' ';
+            otherwise; # ignore everything else
+        }
+    }
+}
+
+pub fn main(none) bool {
+    program: string = "+ + * ! - ? / * - * ; !"
+    result: u64 = parse(program)
+
+    # print the program's result
+    buf: [20]char = $(nil)
+    print(fmt5("The program \"", program, "\""
+        " calculates the value ", ltostr(buf, result), "\n"))
+}
+```
+
 <!---->
 
-A huge thanks to _Tsoding_ for [Porth](https://gitlab.com/tsoding/porth) and _Nora Sandler_ for [Writing a C Compiler](https://nostarch.com/writing-c-compiler), who inspired me to build compilers and make my own programming language.  
+A huge thanks to _Tsoding_ for [Porth](https://gitlab.com/tsoding/porth) and _Nora Sandler_ for [Writing a C Compiler](https://nostarch.com/writing-c-compiler), who inspired me to build compilers and make this programming language.  
 
 ### Quick install
 
